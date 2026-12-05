@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Id": "com.customsplash.splashconfig",
+        "Name": "Custom Splash Configurator",
+        "Description": "Create custom KDE Plasma splash screen look-and-feel packages",
+        "Icon": "preferences-desktop-theme-global",
+        "Version": "0.1.0",
+        "Category": "System Information",
+        "Authors": [
+            {
+                "Name": "Kevin"
+            }
+        ]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
