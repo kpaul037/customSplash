@@ -1,0 +1,5 @@
+{
+    "cmake.sourceDirectory": "/home/kevinpaul/Development/customSplash/splash-config-applet",
+    "C_Cpp.default.compilerPath": "/usr/lib64/ccache/g++",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"
+}
