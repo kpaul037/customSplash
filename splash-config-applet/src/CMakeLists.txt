@@ -1,9 +1,12 @@
 ecm_add_qml_module(splashconfigplugin
     URI "org.kevinpaul.customsplash"
     VERSION 1.0
-    SOURCES
-        splashgenerator.h
-        splashgenerator.cpp
+    GENERATE_PLUGIN_SOURCE
+)
+
+target_sources(splashconfigplugin PRIVATE
+    splashgenerator.h
+    splashgenerator.cpp
 )
 
 target_link_libraries(splashconfigplugin PRIVATE

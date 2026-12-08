@@ -22,13 +22,15 @@ QString SplashGenerator::sanitizePackageSlug(const QString &rawName)
     return lower;
 }
 
+// Checks whether QUrl passed in is a local filepath; if not, return empty QString.
+// Note that it resolves relative filepaths to {} right now.
 QString SplashGenerator::normalizeLocalPath(const QUrl &url)
 {
     if (!url.isValid()) {
         return {};
     }
     if (url.isLocalFile()) {
-        return url.toLocalFile();
+        return url.toLocalFile();   // Convert file:// URL into raw absolute filepath
     }
     const QString raw = url.toString();
     if (raw.startsWith(QStringLiteral("/"))) {
@@ -37,6 +39,7 @@ QString SplashGenerator::normalizeLocalPath(const QUrl &url)
     return {};
 }
 
+// Updates the status message and error flag
 void SplashGenerator::setStatus(const QString &message, bool isError)
 {
     if (m_statusMessage != message) {
@@ -56,7 +59,7 @@ bool SplashGenerator::writeMetadataJson(const QString &packageDir,
     QJsonObject kplugin;
     kplugin.insert(QStringLiteral("Id"), pluginId);
     kplugin.insert(QStringLiteral("Name"), title);
-    kplugin.insert(QStringLiteral("Description"), QStringLiteral("Custom Plasma splash screen"));
+    kplugin.insert(QStringLiteral("Description"), QStringLiteral("Custom Plasma splash screen created with customSplash."));
 
     QJsonObject root;
     root.insert(QStringLiteral("KPlugin"), kplugin);
@@ -99,12 +102,15 @@ bool SplashGenerator::createSplashPackage(const QString &rawName,
                                           const QUrl &mediaUrl,
                                           const QString &themeTitle)
 {
+
+    // Sanitize raw name passed in for custom splash screen
     const QString slug = sanitizePackageSlug(rawName);
     if (slug.isEmpty()) {
         setStatus(QStringLiteral("Enter a valid splash screen name."), true);
         return false;
     }
 
+    // Normalize source filepath for image / video for splash screen
     const QString sourceMediaPath = normalizeLocalPath(mediaUrl);
     QFileInfo sourceInfo(sourceMediaPath);
     if (sourceMediaPath.isEmpty() || !sourceInfo.exists() || !sourceInfo.isFile()) {
@@ -125,12 +131,14 @@ bool SplashGenerator::createSplashPackage(const QString &rawName,
         return false;
     }
 
+    // Resolve user's generic data directory, which is typically ~/.local/share on Linux.
     const QString dataDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
     if (dataDir.isEmpty()) {
         setStatus(QStringLiteral("Could not resolve ~/.local/share."), true);
         return false;
     }
 
+    // Build splash screen package name and directory
     const QString pluginId = QStringLiteral("com.%1.splash").arg(slug);
     const QString packageDir = QDir(dataDir)
                                   .filePath(QStringLiteral("plasma/look-and-feel/%1").arg(pluginId));
@@ -142,6 +150,7 @@ bool SplashGenerator::createSplashPackage(const QString &rawName,
         return false;
     }
 
+    // Build destination media path for image / video for splash screen.
     const QString destMediaName = QStringLiteral("media.%1").arg(ext);
     const QString destMediaPath = QDir(packageDir)
                                       .filePath(QStringLiteral("contents/splash/%1").arg(destMediaName));
