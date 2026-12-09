@@ -1,5 +1,5 @@
 ecm_add_qml_module(splashconfigplugin
-    URI "org.kevinpaul.customsplash"
+    URI "org.kpaul037.customsplash"
     VERSION 1.0
     GENERATE_PLUGIN_SOURCE
 )

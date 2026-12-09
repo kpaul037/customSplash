@@ -20,4 +20,4 @@ find_package(Plasma REQUIRED)
 
 add_subdirectory(src)
 
-plasma_install_package(package org.kevinpaul.customsplash)
+plasma_install_package(package org.kpaul037.customsplash)

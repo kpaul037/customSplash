@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import org.kevinpaul.customsplash 1.0
+import org.kpaul037.customsplash 1.0
 
 PlasmoidItem {
     id: root

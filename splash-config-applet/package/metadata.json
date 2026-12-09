@@ -1,6 +1,6 @@
 {
     "KPlugin": {
-        "Id": "org.kevinpaul.customsplash",
+        "Id": "org.kpaul037.customsplash",
         "Name": "Custom Splash Configurator",
         "Description": "Create custom KDE Plasma splash screen look-and-feel packages",
         "Icon": "preferences-desktop-theme-global",
