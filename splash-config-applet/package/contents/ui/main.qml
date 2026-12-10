@@ -9,6 +9,7 @@ import org.kpaul037.customsplash 1.0
 
 PlasmoidItem {
     id: root
+    property url selectedMediaUrl: ""
 
     SplashGenerator {
         id: generator
@@ -22,7 +23,7 @@ PlasmoidItem {
             i18n("All files (*)")
         ]
         onAccepted: {
-            mediaPreview.source = selectedFile
+            root.selectedMediaUrl = selectedFile
         }
     }
 
@@ -77,7 +78,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 readOnly: true
                 placeholderText: i18n("Choose a .png, .jpg, or .gif file...")
-                text: mediaDialog.selectedFile.toString() ? mediaDialog.selectedFile.toString() : ""
+                text: root.selectedMediaUrl.toString()
             }
 
             QQC2.Button {
@@ -99,6 +100,7 @@ PlasmoidItem {
                 id: mediaPreview
                 anchors.fill: parent
                 anchors.margins: Kirigami.Units.smallSpacing
+                source: root.selectedMediaUrl
                 fillMode: Image.PreserveAspectFit
                 playing: true
                 asynchronous: true
@@ -119,7 +121,7 @@ PlasmoidItem {
             onClicked: {
                 const created = generator.createSplashPackage(
                     splashNameField.text,
-                    mediaDialog.selectedFile,
+                    root.selectedMediaUrl,
                     themeTitleField.text
                 )
                 if (created) {

@@ -1,6 +1,6 @@
 # Applet Package Layout
 ```bash
-com.example.splashconfig/
+org.kpaul037.splashconfig/
 ├── CMakeLists.txt
 ├── metadata.json                  # KPackageStructure: "Plasma/Applet", X-Plasma-API-Minimum-Version: "6.0"
 └── package/
